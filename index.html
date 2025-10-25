@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Música Visual Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Generador de Música Visual 🎨</h1>
+            <p class="subtitle">Crea música y observa las visualizaciones cobrar vida</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Panel de Piano Virtual -->
+            <div class="piano-section">
+                <h2>🎹 Piano Virtual</h2>
+                <div class="piano-controls">
+                    <div class="control-group">
+                        <label>Instrumento:</label>
+                        <select id="instrument" class="control-select">
+                            <option value="sine">Piano (Sine)</option>
+                            <option value="square">Synth (Square)</option>
+                            <option value="sawtooth">Bajo (Sawtooth)</option>
+                            <option value="triangle">Flauta (Triangle)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Volumen:</label>
+                        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5" class="slider">
+                        <span id="volumeValue">50%</span>
+                    </div>
+                </div>
+
+                <div class="piano" id="piano">
+                    <!-- Las teclas se generarán con JavaScript -->
+                </div>
+
+                <div class="note-labels">
+                    <span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span><span>C</span>
+                </div>
+            </div>
+
+            <!-- Panel de Drum Pads -->
+            <div class="drums-section">
+                <h2>🥁 Drum Machine</h2>
+                <div class="drum-pads" id="drumPads">
+                    <button class="drum-pad" data-sound="kick" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <span>Kick</span>
+                        <small>Q</small>
+                    </button>
+                    <button class="drum-pad" data-sound="snare" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <span>Snare</span>
+                        <small>W</small>
+                    </button>
+                    <button class="drum-pad" data-sound="hihat" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <span>Hi-Hat</span>
+                        <small>E</small>
+                    </button>
+                    <button class="drum-pad" data-sound="clap" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <span>Clap</span>
+                        <small>R</small>
+                    </button>
+                    <button class="drum-pad" data-sound="tom" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <span>Tom</span>
+                        <small>T</small>
+                    </button>
+                    <button class="drum-pad" data-sound="cymbal" style="background: linear-gradient(135deg, #30cfd0, #330867);">
+                        <span>Cymbal</span>
+                        <small>Y</small>
+                    </button>
+                </div>
+
+                <div class="sequencer-controls">
+                    <button id="playSequence" class="btn-control">▶ Play Loop</button>
+                    <button id="stopSequence" class="btn-control">⏹ Stop</button>
+                    <button id="clearSequence" class="btn-control">🗑 Clear</button>
+                    <div class="control-group">
+                        <label>BPM:</label>
+                        <input type="range" id="bpm" min="60" max="180" step="10" value="120" class="slider">
+                        <span id="bpmValue">120</span>
+                    </div>
+                </div>
+
+                <div class="sequencer" id="sequencer">
+                    <!-- El secuenciador se generará con JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas de Visualización -->
+        <div class="visualization-section">
+            <h2>🌈 Visualización en Tiempo Real</h2>
+            <div class="viz-controls">
+                <button id="changeViz" class="btn-viz">Cambiar Visualización</button>
+                <button id="toggleFullscreen" class="btn-viz">Pantalla Completa</button>
+                <span id="vizMode">Modo: Ondas de Frecuencia</span>
+            </div>
+            <canvas id="visualizer"></canvas>
+        </div>
+
+        <!-- Controles Adicionales -->
+        <div class="extra-controls">
+            <button id="recordBtn" class="btn-record">⏺ Grabar</button>
+            <button id="playRecording" class="btn-record" disabled>▶ Reproducir Grabación</button>
+            <button id="clearRecording" class="btn-record" disabled>🗑 Borrar Grabación</button>
+            <span id="recordingStatus"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
